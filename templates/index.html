@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Medication Safety Checker (Demo)</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>AI Medication Safety & Interaction Checker</h1>
+    <p class="warn">
+      Demo only. Not medical advice. Always consult a licensed clinician/pharmacist.
+    </p>
+
+    <form method="POST">
+      <label>Age</label>
+      <input name="age" type="number" min="0" placeholder="e.g., 27" required />
+
+      <label>Conditions (comma separated)</label>
+      <input name="conditions" type="text" placeholder="e.g., diabetes, hypertension" />
+
+      <label>Medications/Substances (comma separated)</label>
+      <input name="meds" type="text" placeholder="e.g., ibuprofen, warfarin, alcohol" required />
+
+      <button type="submit">Check Safety</button>
+    </form>
+
+    {% if result %}
+      <hr/>
+
+      <h2>Local Database Findings</h2>
+      {% if result.findings and result.findings|length > 0 %}
+        <ul>
+        {% for f in result.findings %}
+          <li>
+            <b>{{ f.pair }}</b> — Severity: <b>{{ f.severity }}</b><br/>
+            {{ f.note }}
+          </li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>No interactions found in the starter database.</p>
+      {% endif %}
+
+      <h2>AI Summary (Prompt Engineering)</h2>
+      <pre class="ai">{{ result.ai_text }}</pre>
+    {% endif %}
+  </div>
+</body>
+</html>
